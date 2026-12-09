@@ -1,4 +1,4 @@
-FROM golang:1.27.4-trixie@sha256:f18c3d73a184fb0582828510722e723b63a93f7188d11dd223d9be6f6880e65d AS build
+FROM golang:1.27.5-trixie@sha256:523e75d7317f946a01ec5c2be132f9b54a7440a23c82cc1c05410652921e8001 AS build
 
 WORKDIR /go/src/app
 
@@ -11,7 +11,7 @@ COPY . .
 
 RUN make build
 
-FROM debian:trixie-slim@sha256:d7e12182ce18b85b93007c1dedf31f2d29e01ccf3182cc4017c709b6259bc132
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
 LABEL source_repository="https://github.com/jryberg/mosquitto-exporter"
 
 COPY --from=build /go/src/app/bin/mosquitto_exporter /mosquitto_exporter
